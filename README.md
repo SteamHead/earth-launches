@@ -113,10 +113,13 @@ cp index.html ../steamhead-site-rebuild/public/projects/launches-from-earth/inde
 **The globe also runs as a Farcaster mini app, and the `farcaster/` folder
 holds nothing but the wrapper that makes that work.** It does not contain a
 copy of the globe. `farcaster/index.html` frames the live page at
-`https://www.steamhead.space/projects/launches-from-earth/index.html` — the
-copy the daily job above keeps current — so the Farcaster edition updates
+`https://steamhead.space/projects/launches-from-earth/` — the copy the daily
+job above keeps current — so the Farcaster edition updates
 whenever the site does. **To change the globe, edit the root `index.html`, not
 anything in `farcaster/`.**
+It frames the site's final address on purpose: the `www` address and the
+`index.html` address both redirect there, and each redirect delays the globe
+inside Farcaster.
 
 What the wrapper adds:
 
