@@ -145,12 +145,16 @@ with `farcaster/` as its output directory and no build command, at the custom
 domain `launches.steamhead.space`. The daily data commits make that project
 rebuild once a day even though its files have not changed; that is harmless.
 
-Not done yet: the signed `/.well-known/farcaster.json` manifest, which is
-what "Add app", notifications and listing in Farcaster's app directory need.
-Opening and sharing work without it. The signature ties
-`launches.steamhead.space` to the Farcaster account registered to
-`james@steamhead.space` and cannot be moved to another domain afterwards, so
-it waits until that domain is live and serving this folder.
+The signed manifest is `farcaster/.well-known/farcaster.json`, served at
+`https://launches.steamhead.space/.well-known/farcaster.json`. It is what
+"Add app" and listing in Farcaster's app search need. Its `accountAssociation`
+was signed on 2026-12-09 with the custody key of Farcaster account 3359874,
+registered to `james@steamhead.space`, and binds the app to
+`launches.steamhead.space` permanently. The signature covers only the domain,
+so the `miniapp` details beside it can be edited freely; re-sign only if the
+domain changes. The signature is public by design, not a credential.
+Notifications are not set up: they need a `webhookUrl` backed by a server,
+which this folder does not have.
 
 ## Known data limitations
 

@@ -1,0 +1,20 @@
+{
+  "accountAssociation": {
+    "header": "eyJmaWQiOjMzNTk4NzQsInR5cGUiOiJjdXN0b2R5Iiwia2V5IjoiMHhDNGI2MGU1ZjkwMThhMjM4ZjBmZjZiOTNiNGU5MjA2NTQ0Q0M0ODVkIn0",
+    "payload": "eyJkb21haW4iOiJsYXVuY2hlcy5zdGVhbWhlYWQuc3BhY2UifQ",
+    "signature": "GQduQ+RSV/qStXar3gUFKRFLjG1g6rzp2Poi94Ht/kMSvpBCwlZb9GcrY+bLK9gUTNcKyHL58uKIrukK5o0Wthw="
+  },
+  "miniapp": {
+    "version": "1",
+    "name": "Launches from Earth",
+    "homeUrl": "https://launches.steamhead.space/",
+    "iconUrl": "https://launches.steamhead.space/icon.png",
+    "splashImageUrl": "https://launches.steamhead.space/splash.png",
+    "splashBackgroundColor": "#e8e0cd",
+    "subtitle": "Every upcoming rocket launch",
+    "description": "Every upcoming rocket launch, on a turning globe. A Neighborhood Earth project by SteamHead.",
+    "primaryCategory": "news-media",
+    "tags": ["space", "science", "rockets", "launches", "astronomy"],
+    "noindex": false
+  }
+}
