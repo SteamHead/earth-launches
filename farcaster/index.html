@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Launches from Earth on Farcaster — a Neighborhood Earth project by SteamHead</title>
+<meta name="description" content="The Farcaster edition of Launches from Earth: every upcoming rocket launch, on a turning globe.">
+<!--
+  Farcaster card. Farcaster's crawler reads this tag without running any
+  JavaScript, so every URL in it must be absolute and must be served by this
+  site. Schema: https://miniapps.farcaster.xyz/docs/specification
+-->
+<meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://launches.steamhead.space/embed.png","button":{"title":"Spin the globe","action":{"type":"launch_miniapp","name":"Launches from Earth","url":"https://launches.steamhead.space/","splashImageUrl":"https://launches.steamhead.space/splash.png","splashBackgroundColor":"#e8e0cd"}}}'>
+<style>
+  /* Colors are the globe page's own palette (--paper, --ink, --verdigris). */
+  html,body{height:100%;margin:0}
+  body{
+    background:#e8e0cd;color:#1b2a33;
+    font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+    display:flex;flex-direction:column;
+    /* The Farcaster host fills these in; env() covers a plain browser. */
+    padding:var(--safe-top,env(safe-area-inset-top,0)) var(--safe-right,env(safe-area-inset-right,0))
+            var(--safe-bottom,env(safe-area-inset-bottom,0)) var(--safe-left,env(safe-area-inset-left,0));
+    box-sizing:border-box;
+  }
+  iframe{flex:1 1 auto;width:100%;border:0;display:block}
+  .bar{
+    flex:0 0 auto;display:none;align-items:center;justify-content:space-between;gap:12px;
+    padding:8px 14px;border-top:1px solid rgba(27,42,51,.22);
+  }
+  .bar.on{display:flex}
+  .bar span{font-size:13px;font-style:italic;color:#4a5b64}
+  .bar button{
+    font:inherit;font-size:15px;min-height:44px;padding:0 20px;border-radius:22px;
+    border:1.5px solid #2c6156;background:#f2ecdd;color:#2c6156;cursor:pointer;
+  }
+</style>
+</head>
+<body>
+<!--
+  The globe itself is not copied here. This frames the live page on
+  steamhead.space, which the daily job in this repo keeps current, so the
+  Farcaster edition can never drift behind it. Edit the globe in ../index.html.
+-->
+<iframe id="globe" title="Launches from Earth globe"
+        src="https://www.steamhead.space/projects/launches-from-earth/index.html"
+        allow="fullscreen"></iframe>
+<div class="bar" id="bar">
+  <span>A Neighborhood Earth project by SteamHead</span>
+  <button id="share" type="button">Share</button>
+</div>
+
+<script type="module">
+  // Farcaster's SDK, pinned to the version the workshop starter used.
+  // Loaded from a CDN because this folder has no build step.
+  import { sdk } from 'https://esm.sh/@farcaster/miniapp-sdk@0.4.0';
+
+  const APP_URL = 'https://launches.steamhead.space/';
+  const SHARE_TEXT = 'Watching every upcoming rocket launch on Earth, on a turning globe';
+
+  let readySent = false;
+  async function ready() {
+    if (readySent) return;
+    readySent = true;
+    await sdk.actions.ready();   // hides Farcaster's splash screen
+  }
+
+  if (await sdk.isInMiniApp()) {
+    const ctx = await sdk.context;
+    const inset = ctx?.client?.safeAreaInsets;
+    if (inset) {
+      const s = document.body.style;
+      s.setProperty('--safe-top', inset.top + 'px');
+      s.setProperty('--safe-bottom', inset.bottom + 'px');
+      s.setProperty('--safe-left', inset.left + 'px');
+      s.setProperty('--safe-right', inset.right + 'px');
+    }
+    document.getElementById('bar').classList.add('on');
+    document.getElementById('share').addEventListener('click', async () => {
+      try { await sdk.haptics.impactOccurred('light'); } catch {}
+      // Opens the person's own composer; nothing is posted for them.
+      await sdk.actions.composeCast({ text: SHARE_TEXT, embeds: [APP_URL] });
+    });
+    // Hide the splash once the globe has loaded, or after 4 s at the latest,
+    // so a slow steamhead.space never leaves someone staring at the splash.
+    document.getElementById('globe').addEventListener('load', ready, { once: true });
+    setTimeout(ready, 4000);
+  }
+  // In an ordinary browser the page is just the globe: no bar, no SDK calls.
+</script>
+</body>
+</html>

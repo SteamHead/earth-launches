@@ -6,6 +6,7 @@ Launches from Earth is an interactive globe that lets people explore upcoming sp
 
 **Live version:** https://www.steamhead.space/neighborhood-earth/launches-from-earth/
 **GitHub Pages mirror:** https://steamhead.github.io/earth-launches/ *(not yet enabled — turn it on in repo Settings → Pages → Deploy from branch → main → /(root). The move to the SteamHead org has happened, so this is the final URL.)*
+**Farcaster edition:** https://launches.steamhead.space/ — see [Farcaster edition](#farcaster-edition).
 
 ## Guiding question
 
@@ -106,6 +107,50 @@ hand if that ever happens:
 cp index.html ../steamhead-site-rebuild/public/projects/launches-from-earth/index.html
 # then commit and push that repo — pushing to main auto-deploys the site
 ```
+
+## Farcaster edition
+
+**The globe also runs as a Farcaster mini app, and the `farcaster/` folder
+holds nothing but the wrapper that makes that work.** It does not contain a
+copy of the globe. `farcaster/index.html` frames the live page at
+`https://www.steamhead.space/projects/launches-from-earth/index.html` — the
+copy the daily job above keeps current — so the Farcaster edition updates
+whenever the site does. **To change the globe, edit the root `index.html`, not
+anything in `farcaster/`.**
+
+What the wrapper adds:
+
+- the `fc:miniapp` tag that turns a shared link into a card with a
+  *Spin the globe* button;
+- the call to `sdk.actions.ready()` that hides Farcaster's splash screen, sent
+  when the globe has loaded or after four seconds, whichever comes first;
+- a *Share* button that opens the person's own composer — nothing is ever
+  posted for them.
+
+Opened in an ordinary browser, the wrapper shows only the globe. Farcaster's
+SDK is loaded from `esm.sh`, pinned to version 0.4.0, because the folder has no
+build step. That makes it the only part of this repo with a runtime
+dependency, and the root `index.html` stays dependency-free.
+
+The three images — `embed.png` (the 1200×800 card), `splash.png` (200×200)
+and `icon.png` (1024×1024, no transparency, for the signed manifest) — are
+drawn from the globe's own coastline and launch-site data by
+`scripts/render-farcaster-images.py`. Regenerate them with that script rather
+than editing them by hand. They are committed under the app-image exception to
+the binary-files rule in `SteamHead/steamhead-standards` →
+`docs/claude-project-setup.md`.
+
+It is served from a separate Cloudflare project that deploys this repository
+with `farcaster/` as its output directory and no build command, at the custom
+domain `launches.steamhead.space`. The daily data commits make that project
+rebuild once a day even though its files have not changed; that is harmless.
+
+Not done yet: the signed `/.well-known/farcaster.json` manifest, which is
+what "Add app", notifications and listing in Farcaster's app directory need.
+Opening and sharing work without it. The signature ties
+`launches.steamhead.space` to the Farcaster account registered to
+`james@steamhead.space` and cannot be moved to another domain afterwards, so
+it waits until that domain is live and serving this folder.
 
 ## Known data limitations
 
